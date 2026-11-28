@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tests-rapidos",
+  "name": "test-logicos",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
@@ -12,8 +12,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "tests-rapidos",
-      "database_id": "PENDIENTE",
+      "database_name": "test-logicos",
+      "database_id": "10cad3c7-8b1e-45bf-8625-be312cc616e7",
       "migrations_dir": "migrations"
     }
   ],
