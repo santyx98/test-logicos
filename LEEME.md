@@ -10,7 +10,7 @@ Los tests están cerrados por defecto. Al entrar en uno cerrado aparece una casi
 - Todos los tests están en `src/_data/tests.json`. Para añadir uno, copia un bloque, cambia el `id` (en minúsculas y sin tildes, es la dirección del test) y el `nombre` (lo que ven los alumnos antes de responder) y rellena el resto. El `titulo` es el nombre real del acertijo y solo aparece en la solución. Si lleva dibujo, pon el nombre del SVG en `ilustracion` y guárdalo en `src/_includes/ilustraciones`.
 - `worker/index.js` comprueba en cada visita a `/tests/...` si el test está abierto. Si no lo está, enseña la página `/cerrado/` con el formulario de la contraseña, que se envía a `/api/abrir`. También marca en la portada qué tests están abiertos y hasta qué hora.
 - El mismo Worker recibe las respuestas en `/api/respuesta`, comprueba que el test está abierto y que la opción existe, guarda la respuesta y lleva a la solución. Una cookie técnica evita que la misma persona cuente dos veces en el mismo test.
-- La contraseña es el secreto `PROFE_CLAVE` del Worker en Cloudflare. No está en el código. Tras 10 intentos fallidos en 15 minutos se dejan de aceptar contraseñas un rato.
+- La contraseña es el secreto `PROFE_CLAVE` del Worker en Cloudflare. No está en el código. Tras 3 intentos fallidos en 5 minutos se dejan de aceptar contraseñas durante 5 minutos.
 - Las tablas se crean con los archivos de `migrations`: `respuestas`, `aperturas` (qué test está abierto y hasta cuándo) e `intentos` (fallos de contraseña, solo la hora).
 
 Tipos de test en `tests.json`:

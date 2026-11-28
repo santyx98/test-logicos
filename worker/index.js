@@ -9,8 +9,8 @@ import tests from "../src/_data/tests.json";
 
 const UNA_HORA = 60 * 60 * 1000;
 const UN_ANO_S = 60 * 60 * 24 * 365;
-const MAX_INTENTOS = 10;
-const VENTANA_INTENTOS_MS = 15 * 60 * 1000;
+const MAX_INTENTOS = 3;
+const VENTANA_INTENTOS_MS = 5 * 60 * 1000;
 
 const CABECERAS_SEGURIDAD = {
   "Content-Security-Policy":
@@ -251,7 +251,7 @@ async function abrirTest(request, env) {
     return paginaCerrada(request, env, test, "Falta configurar la contraseña en Cloudflare (secreto PROFE_CLAVE).");
   }
   if (await demasiadosIntentos(env)) {
-    return paginaCerrada(request, env, test, "Demasiados intentos fallidos. Prueba otra vez dentro de 15 minutos.");
+    return paginaCerrada(request, env, test, "Demasiados intentos fallidos. Prueba otra vez dentro de 5 minutos.");
   }
   if (!(await iguales(String(datos.get("clave") || ""), env.PROFE_CLAVE))) {
     await anotarIntento(env);
