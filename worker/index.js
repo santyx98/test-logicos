@@ -241,12 +241,12 @@ async function firmar(clave, mensaje) {
     .replace(/=+$/, "");
 }
 
-// El navegador que ha abierto un test con la contraseña correcta queda marcado un año
+// El navegador que ha abierto un test con la contraseña correcta queda marcado un día
 // como navegador del profesor. La marca va firmada para que no se pueda falsificar.
 async function cookieProfe(env) {
-  const caduca = Date.now() + 365 * 24 * UNA_HORA;
+  const caduca = Date.now() + 24 * UNA_HORA;
   const firma = await firmar(env.PROFE_CLAVE, `profe:${caduca}`);
-  return `${COOKIE_PROFE}=${caduca}.${firma}; Max-Age=${UN_ANO_S}; Path=/; HttpOnly; Secure; SameSite=Lax`;
+  return `${COOKIE_PROFE}=${caduca}.${firma}; Max-Age=${(24 * UNA_HORA) / 1000}; Path=/; HttpOnly; Secure; SameSite=Lax`;
 }
 
 async function esNavegadorProfe(request, env) {
