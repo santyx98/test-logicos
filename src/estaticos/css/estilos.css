@@ -1,4 +1,4 @@
-/* Tests rápidos. Hoja de cuaderno escrita con bolígrafo azul y corregida en rojo. */
+/* Test Lógicos. Hoja de cuaderno escrita con bolígrafo azul y corregida en rojo. */
 
 @font-face {
   font-family: "Atkinson Hyperlegible";
@@ -216,20 +216,8 @@ p {
   text-decoration: underline;
 }
 
-.lista-tests__tema {
-  font-family: var(--fuente-texto);
-  font-size: 0.9375rem;
-  color: var(--color-tinta-suave);
-  margin-left: 0.5rem;
-}
 
-.lista-tests__tema::before {
-  content: "(";
-}
 
-.lista-tests__tema::after {
-  content: ")";
-}
 
 /* Test */
 
@@ -512,12 +500,6 @@ p {
     font-size: 1.875rem;
   }
 
-  .lista-tests__tema {
-    display: block;
-    margin-left: 0;
-    line-height: 1.25rem;
-    padding-bottom: 0.75rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -525,4 +507,63 @@ p {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Estado de cada test en la portada (lo añade el Worker) */
+
+.lista-tests__estado {
+  font-family: var(--fuente-texto);
+  font-size: 0.9375rem;
+  color: var(--color-acierto);
+  margin-left: 0.5rem;
+}
+
+.lista-tests__elemento--cerrado .lista-tests__enlace {
+  color: var(--color-tinta-suave);
+}
+
+.lista-tests__elemento--cerrado .lista-tests__estado {
+  color: var(--color-tinta-suave);
+}
+
+/* Formulario de la contraseña para abrir un test */
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+  margin-bottom: var(--renglon);
+}
+
+.formulario__etiqueta {
+  flex-basis: 100%;
+  font-family: var(--fuente-mano);
+  font-weight: 700;
+  color: var(--color-tinta);
+}
+
+.formulario__campo {
+  font: inherit;
+  color: var(--color-texto);
+  background: #fff;
+  border: var(--grosor-trazo) solid var(--color-tinta);
+  border-radius: 3px;
+  padding: 0.25rem 0.75rem;
+  width: 14rem;
+  max-width: 100%;
+}
+
+.formulario .boton {
+  margin-bottom: 0;
+}
+
+.aviso {
+  color: var(--color-corrector);
+  font-weight: 700;
+}
+
+.solucion__titulo {
+  margin-top: 0;
+  margin-bottom: var(--renglon);
 }

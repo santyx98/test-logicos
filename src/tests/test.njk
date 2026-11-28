@@ -5,20 +5,15 @@ pagination:
   size: 1
   alias: t
 permalink: "/tests/{{ t.id }}/"
+noindex: true
 eleventyComputed:
-  titulo_pagina: "{% if t.titulo_seo %}{{ t.titulo_seo }}{% else %}{{ t.titulo }} (test de {{ t.tema }}){% endif %} | {{ sitio.nombre }}"
-  descripcion: "{{ t.descripcion }}"
-  jsonld:
-    "@context": "https://schema.org"
-    "@type": "Quiz"
-    "name": "{{ t.titulo }}"
-    "about": "{{ t.tema }}"
-    "inLanguage": "es"
+  titulo_pagina: "{{ t.nombre }} | {{ sitio.nombre }}"
+  descripcion: "Test {{ t.nombre }} de {{ sitio.nombre }}. Elige tu respuesta y después lee la solución con la explicación."
 ---
 {%- set n = tests | numero(t.id) %}
 <article class="test">
-  <h1 class="hoja__titulo">{{ t.titulo }}</h1>
-  <p class="test__posicion">Test {{ n }} de {{ tests.length }}, {{ t.tema }}</p>
+  <h1 class="hoja__titulo">{{ t.nombre }}</h1>
+  <p class="test__posicion">Test {{ n }} de {{ tests.length }}</p>
 
   <div class="test__enunciado">
     {%- for p in t.enunciado %}

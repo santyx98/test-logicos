@@ -7,14 +7,15 @@ pagination:
 permalink: "/tests/{{ s.test.id }}/solucion/{{ s.opcion.id }}/"
 noindex: true
 eleventyComputed:
-  titulo_pagina: "Solución de {{ s.test.titulo }} | {{ sitio.nombre }}"
-  descripcion: "{{ s.test.descripcion }}"
+  titulo_pagina: "Solución de {{ s.test.nombre }} | {{ sitio.nombre }}"
+  descripcion: "Solución y explicación del test {{ s.test.nombre }} de {{ sitio.nombre }}."
 ---
 {%- set t = s.test %}
 {%- set o = s.opcion %}
 <article class="solucion">
-  <h1 class="hoja__titulo">{{ t.titulo }}</h1>
+  <h1 class="hoja__titulo">{{ t.nombre }}</h1>
   <p class="test__posicion">Solución</p>
+  <h2 class="solucion__titulo">{{ t.titulo }}</h2>
 
   <div class="solucion__tu-respuesta {% if t.correcta and o.id == t.correcta %}solucion__tu-respuesta--acierto{% elif t.correcta %}solucion__tu-respuesta--fallo{% endif %}">
     <p>Has respondido: <strong>{{ o.texto }}</strong></p>
@@ -67,10 +68,7 @@ eleventyComputed:
 
   <p class="solucion__nota">Las respuestas de clase se guardan de forma anónima. Cuando haya suficientes, sus porcentajes aparecerán aquí.</p>
 
-  <nav class="siguiente" aria-label="Siguiente test">
-    {%- if s.siguiente %}
-    <a class="boton" href="/tests/{{ s.siguiente.id }}/">Siguiente test: {{ s.siguiente.titulo }}</a>
-    {%- endif %}
+  <nav class="siguiente" aria-label="Más tests">
     <a class="siguiente__lista" href="/">Ver todos los tests</a>
   </nav>
 </article>

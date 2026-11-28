@@ -3,12 +3,11 @@ import tests from "./tests.json" with { type: "json" };
 
 export default function () {
   const lista = [];
-  tests.forEach((test, i) => {
+  tests.forEach((test) => {
     for (const opcion of test.opciones) {
       lista.push({
         test,
-        opcion,
-        siguiente: tests[i + 1] || null
+        opcion
       });
     }
   });

@@ -1,10 +1,10 @@
 [
   {
     "id": "colores",
+    "nombre": "Colores",
     "titulo": "El color menos votado",
     "tema": "psicología",
     "tipo": "encuesta",
-    "descripcion": "Elige el color que crees que va a elegir menos gente. Gana el menos votado. Mira después qué pasó en una encuesta con unos 4000 votos.",
     "enunciado": [
       "Elige el color que crees que va a elegir menos gente. Gana el color con menos votos."
     ],
@@ -65,10 +65,10 @@
   },
   {
     "id": "cadenas",
+    "nombre": "Cadenas",
     "titulo": "Las tres cadenas",
     "tema": "física",
     "tipo": "acertijo",
-    "descripcion": "Una tabla gira sobre un perno y la sujetan tres cadenas. ¿Cuál hay que romper para que se caiga el ladrillo? Responde y lee la explicación.",
     "enunciado": [
       "Una tabla horizontal gira sobre un perno clavado en el poste. La sujetan tres cadenas y sobre el brazo derecho hay un ladrillo.",
       "¿Qué cadena hay que romper para que el ladrillo se caiga?"
@@ -99,11 +99,10 @@
   },
   {
     "id": "frascos",
+    "nombre": "Frascos",
     "titulo": "Los frascos de caramelos",
-    "titulo_seo": "Los frascos de caramelos envenenados",
     "tema": "probabilidad",
     "tipo": "acertijo",
-    "descripcion": "Tienes que coger 5 caramelos de uno de dos frascos con caramelos envenenados. ¿Cuál eliges? Responde y mira el cálculo de la probabilidad.",
     "enunciado": [
       "Tienes que coger 5 caramelos sin mirar de uno de estos dos frascos.",
       "El frasco A tiene 100 caramelos y 20 están envenenados. El frasco B tiene 500 caramelos y 50 están envenenados.",
@@ -133,11 +132,11 @@
     ]
   },
   {
-    "id": "bate-y-pelota",
+    "id": "precio",
+    "nombre": "Precio",
     "titulo": "El bate y la pelota",
     "tema": "lógica",
     "tipo": "acertijo",
-    "descripcion": "Un bate y una pelota cuestan 1,10 € y el bate cuesta 1 € más que la pelota. ¿Cuánto cuesta la pelota? Una pregunta que falla mucha gente.",
     "enunciado": [
       "Un bate y una pelota cuestan 1,10 € en total. El bate cuesta 1 € más que la pelota.",
       "¿Cuánto cuesta la pelota?"
@@ -167,11 +166,10 @@
   },
   {
     "id": "depositos",
+    "nombre": "Depósitos",
     "titulo": "Dos depósitos de 1000 litros",
-    "titulo_seo": "Dos depósitos: ¿cuál se vacía antes?",
     "tema": "física",
     "tipo": "acertijo",
-    "descripcion": "Dos depósitos con 1000 litros, la misma altura y el mismo grifo. Uno es ancho arriba y el otro abajo. ¿Cuál se vacía antes? Con la explicación física.",
     "enunciado": [
       "Los dos depósitos tienen 1000 litros de agua, la misma altura y el mismo grifo abajo. El X es ancho arriba y estrecho abajo. El Y es al revés.",
       "Se abren los dos grifos a la vez. ¿Cuál se vacía antes?"
@@ -200,11 +198,11 @@
     ]
   },
   {
-    "id": "bouba-kiki",
+    "id": "figuras",
+    "nombre": "Figuras",
     "titulo": "Bouba y kiki",
     "tema": "psicología",
     "tipo": "encuesta",
-    "descripcion": "Una de estas dos figuras se llama bouba y la otra kiki. ¿Cuál es bouba? Un experimento clásico sobre cómo relacionamos sonidos y formas.",
     "enunciado": [
       "Una de estas figuras se llama bouba y la otra se llama kiki.",
       "¿Cuál es bouba?"
@@ -234,11 +232,11 @@
     ]
   },
   {
-    "id": "cuatro-cartas",
+    "id": "cartas",
+    "nombre": "Cartas",
     "titulo": "Las cuatro cartas",
     "tema": "lógica",
     "tipo": "acertijo",
-    "descripcion": "Cuatro cartas, una regla y una pregunta: ¿cuáles tienes que girar para comprobarla? Menos del 10 % lo resolvió bien en el experimento original.",
     "enunciado": [
       "Cada carta tiene una letra por un lado y un número por el otro. Sobre la mesa ves E, K, 4 y 7.",
       "La regla dice: si una carta tiene una vocal por un lado, tiene un número par por el otro.",
@@ -273,11 +271,11 @@
     ]
   },
   {
-    "id": "tres-puertas",
+    "id": "puertas",
+    "nombre": "Puertas",
     "titulo": "Las tres puertas",
     "tema": "probabilidad",
     "tipo": "acertijo",
-    "descripcion": "Un concurso, tres puertas, un coche y dos cabras. El presentador abre una puerta con cabra. ¿Te conviene cambiar? Con simulador para comprobarlo.",
     "enunciado": [
       "En un concurso hay tres puertas. Detrás de una hay un coche y detrás de cada una de las otras dos hay una cabra.",
       "Eliges una puerta. El presentador, que sabe dónde está el coche, abre otra de las puertas y enseña una cabra. Después te deja cambiar a la puerta que queda cerrada.",
@@ -308,11 +306,11 @@
     ]
   },
   {
-    "id": "nenufares",
+    "id": "lago",
+    "nombre": "Lago",
     "titulo": "Los nenúfares del lago",
     "tema": "lógica",
     "tipo": "acertijo",
-    "descripcion": "Una mancha de nenúfares dobla su tamaño cada día y tarda 48 días en cubrir el lago. ¿Cuándo cubre la mitad? Un acertijo sobre el crecimiento exponencial.",
     "enunciado": [
       "En un lago hay una mancha de nenúfares que cada día dobla su tamaño. Tarda 48 días en cubrir el lago entero.",
       "¿Cuántos días tarda en cubrir la mitad del lago?"
@@ -341,11 +339,11 @@
     ]
   },
   {
-    "id": "cumpleanos",
+    "id": "calendario",
+    "nombre": "Calendario",
     "titulo": "Cumpleaños en clase",
     "tema": "probabilidad",
     "tipo": "acertijo",
-    "descripcion": "En una clase de 23 personas, ¿qué probabilidad hay de que dos cumplan años el mismo día? La paradoja del cumpleaños y su relación con los hash.",
     "enunciado": [
       "En una clase hay 23 personas.",
       "¿Qué probabilidad hay de que al menos dos cumplan años el mismo día?"
@@ -375,11 +373,11 @@
     ]
   },
   {
-    "id": "adivina-el-numero",
+    "id": "preguntas",
+    "nombre": "Preguntas",
     "titulo": "Adivina el número",
     "tema": "informática",
     "tipo": "acertijo",
-    "descripcion": "Pienso un número del 1 al 1000 y solo puedes hacer preguntas de sí o no. ¿Cuántas necesitas como máximo? La idea de la búsqueda binaria.",
     "enunciado": [
       "Pienso un número del 1 al 1000. Puedes hacerme preguntas de sí o no y siempre digo la verdad.",
       "Si preguntas bien, ¿cuántas preguntas necesitas como máximo para acertarlo?"
@@ -411,12 +409,11 @@
     ]
   },
   {
-    "id": "coma-flotante",
+    "id": "suma",
+    "nombre": "Suma",
     "titulo": "¿0,1 + 0,2 es igual a 0,3?",
-    "titulo_seo": "¿0,1 + 0,2 es igual a 0,3 en JavaScript?",
     "tema": "informática",
     "tipo": "acertijo",
-    "descripcion": "En JavaScript, ¿qué devuelve 0.1 + 0.2 === 0.3? Una pregunta sobre cómo guardan los ordenadores los números decimales.",
     "enunciado": [
       "En JavaScript escribes esta comparación:",
       {
