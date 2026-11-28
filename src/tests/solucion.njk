@@ -6,6 +6,7 @@ pagination:
   alias: s
 permalink: "/tests/{{ s.test.id }}/solucion/{{ s.opcion.id }}/"
 noindex: true
+sin_pie: true
 eleventyComputed:
   titulo_pagina: "Solución de {{ s.test.nombre }} | {{ sitio.nombre }}"
   descripcion: "Solución y explicación del test {{ s.test.nombre }} de {{ sitio.nombre }}."
@@ -66,9 +67,4 @@ eleventyComputed:
   <script src="/js/simulador.js" defer></script>
   {%- endif %}
 
-  <p class="solucion__nota">Las respuestas de clase se guardan de forma anónima. Cuando haya suficientes, sus porcentajes aparecerán aquí.</p>
-
-  <nav class="siguiente" aria-label="Más tests">
-    <a class="siguiente__lista" href="/">Ver todos los tests</a>
-  </nav>
 </article>

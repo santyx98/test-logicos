@@ -58,9 +58,8 @@
       ]
     },
     "explicacion": [
-      "En esa encuesta el amarillo se llevó el 44 % de los votos y los otros tres colores empataron con un 19 %. Casi la mitad de la gente eligió el color que más se repitió.",
-      "El amarillo parece el raro de los cuatro. El rojo, el verde y el azul son los colores con los que una pantalla forma cada píxel (RGB), así que mucha gente piensa que los demás irán a por ellos y escoge el que queda fuera. Como casi todos hacen el mismo razonamiento, el color que parecía original acaba siendo el más votado.",
-      "En teoría de juegos esto se estudia como razonamiento de nivel k. Cada jugador intenta adivinar lo que harán los demás, pero la mayoría se queda en el mismo escalón del razonamiento. Para ganar había que preguntarse qué color elegiría alguien convencido de estar siendo más listo que el resto."
+      "En una encuesta de unos 4000 votos el amarillo se llevó el 44 % y los otros tres colores un 19 % cada uno.",
+      "Frente al rojo, el verde y el azul (los colores RGB de las pantallas), el amarillo parece el raro. Casi todo el mundo pensó que nadie lo elegiría y por eso lo eligió."
     ]
   },
   {
@@ -91,10 +90,8 @@
     "correcta": "b",
     "referencia": null,
     "explicacion": [
-      "Una cadena solo sirve para tirar. Si la empujas, se dobla y no aguanta nada. Para saber cuál está trabajando hay que mirar hacia dónde quiere girar la tabla.",
-      "El ladrillo pesa sobre el brazo derecho, así que la tabla tiende a girar en el sentido de las agujas del reloj: el extremo derecho baja y el izquierdo sube.",
-      "La cadena C está debajo del brazo derecho. Cuando ese brazo baja, se acerca al punto del poste donde está enganchada y la cadena se queda floja. La A está encima del brazo izquierdo. Ese brazo sube hacia ella y la cadena también se afloja. La B va desde el extremo izquierdo hasta un punto más bajo del poste. Cuando ese extremo intenta subir, la cadena se estira y lo frena.",
-      "La B es la única cadena que sostiene la tabla. Si se rompe, la tabla gira y el ladrillo se cae."
+      "Una cadena solo aguanta cuando tira. El ladrillo hace girar la tabla en el sentido de las agujas del reloj: el brazo derecho baja y el izquierdo sube.",
+      "Con ese giro la A y la C se aflojan y solo la B queda tensa. Es la única que sostiene la tabla."
     ]
   },
   {
@@ -126,9 +123,8 @@
     "correcta": "b",
     "referencia": null,
     "explicacion": [
-      "Lo que importa es la proporción de caramelos envenenados. En el A son 20 de 100, el 20 %. En el B son 50 de 500, el 10 %. El B tiene más caramelos envenenados, pero también muchos más caramelos buenos.",
-      "Para librarte, los 5 caramelos tienen que ser buenos. En el frasco A la probabilidad es (80/100) x (79/99) x (78/98) x (77/97) x (76/96), un 31,9 %. En el B es (450/500) x (449/499) x (448/498) x (447/497) x (446/496), un 58,9 %.",
-      "Con el frasco B casi duplicas tus posibilidades."
+      "Importa la proporción. En el A están envenenados el 20 % de los caramelos y en el B el 10 %.",
+      "La probabilidad de coger 5 caramelos buenos es del 31,9 % en el A y del 58,9 % en el B."
     ]
   },
   {
@@ -159,9 +155,8 @@
     "correcta": "5",
     "referencia": null,
     "explicacion": [
-      "La respuesta que sale sola es 0,10 €, pero no cuadra. Si la pelota costara 0,10 €, el bate costaría 1,10 € y entre los dos sumarían 1,20 €.",
-      "Si la pelota cuesta p, el bate cuesta p + 1. Juntos suman p + (p + 1) = 1,10, así que 2p = 0,10 y p = 0,05 €. El bate cuesta 1,05 €.",
-      "Es una de las tres preguntas del test de reflexión cognitiva que publicó Shane Frederick en 2005. Daniel Kahneman cuenta en Pensar rápido, pensar despacio que alrededor de la mitad de los estudiantes de Harvard, el MIT y Princeton que la hicieron se equivocaron."
+      "Si la pelota costara 0,10 €, el bate costaría 1,10 € y entre los dos sumarían 1,20 €.",
+      "Con la pelota a 0,05 € el bate cuesta 1,05 € y la suma da 1,10 €. Es una pregunta del test de reflexión cognitiva de Shane Frederick (2005) y la falla mucha gente."
     ]
   },
   {
@@ -192,9 +187,8 @@
     "correcta": "x",
     "referencia": null,
     "explicacion": [
-      "La velocidad con la que sale el agua por el grifo depende de la altura del agua que tiene encima. La cantidad total de agua da igual. Es la ley de Torricelli: la velocidad de salida es la raíz cuadrada de 2gh, donde h es la altura del agua sobre el grifo.",
-      "En el depósito X la mayor parte del agua está arriba, así que durante casi todo el vaciado el agua tiene mucha altura y sale deprisa. Cuando el nivel baja y el chorro pierde fuerza, ya queda poca agua porque el fondo es estrecho.",
-      "En el Y pasa lo contrario. Arriba hay poca agua y se va rápido, pero la mayor parte está en la zona ancha de abajo. Esa agua tiene poca altura encima y sale despacio. Con unas medidas parecidas a las del dibujo, el Y tarda alrededor de un tercio más que el X."
+      "El agua sale más deprisa cuanta más altura de agua tiene encima del grifo (ley de Torricelli).",
+      "El X tiene casi toda el agua arriba y sale rápido casi todo el tiempo. El Y la tiene abajo, donde hay poca altura encima y el agua sale despacio. Por eso el X se vacía antes."
     ]
   },
   {
@@ -226,9 +220,8 @@
       "resultados": null
     },
     "explicacion": [
-      "El psicólogo Wolfgang Köhler planteó este experimento en 1929 con dos palabras inventadas, takete y maluma. En 2001 Vilayanur Ramachandran y Edward Hubbard lo repitieron con bouba y kiki. En torno al 95 % de las personas llamó bouba a la figura redondeada y kiki a la de picos.",
-      "En 2021 un estudio con 917 personas que hablaban 25 lenguas distintas encontró el mismo efecto en la mayoría de ellas, también en idiomas que no usan nuestro alfabeto.",
-      "Una explicación es que al decir bouba los labios se redondean y el sonido es suave, mientras que kiki se pronuncia con la boca estirada y consonantes secas. También influye la forma de las letras: la k y la i tienen trazos rectos y la b y la o son curvas."
+      "En torno al 95 % de la gente llama bouba a la figura redondeada y kiki a la de picos (Ramachandran y Hubbard, 2001). Pasa también en otras lenguas.",
+      "Bouba se pronuncia con los labios redondeados y kiki con la boca estirada y sonidos secos."
     ]
   },
   {
@@ -264,10 +257,8 @@
     "correcta": "e7",
     "referencia": null,
     "explicacion": [
-      "Hay que girar la E y el 7.",
-      "La E es evidente: si detrás hay un número impar, la regla falla. El 7 también hay que girarlo, ya que si detrás hubiera una vocal la regla fallaría.",
-      "El 4 no hace falta. La regla dice qué tiene que haber detrás de una vocal, pero no dice nada de lo que hay detrás de un número par. Detrás del 4 puede haber una consonante sin que la regla se rompa. La K tampoco importa.",
-      "Peter Wason propuso esta prueba en 1966 y menos del 10 % de las personas la resolvió bien. La mayoría eligió la E y el 4 porque buscaba casos que confirmaran la regla en lugar de casos que la pudieran romper. Al probar un programa conviene hacer lo contrario y buscar las entradas que lo pueden hacer fallar."
+      "Hay que girar la E y el 7. Si detrás de la E hay un número impar o detrás del 7 hay una vocal, la regla falla.",
+      "El 4 no hace falta porque la regla no dice nada de lo que hay detrás de un número par. En el experimento de Peter Wason (1966) acertó menos del 10 %."
     ]
   },
   {
@@ -300,9 +291,8 @@
     "referencia": null,
     "simulador": true,
     "explicacion": [
-      "Cambiar de puerta gana el coche 2 de cada 3 veces. Quedarse con la tuya, solo 1 de cada 3.",
-      "Al principio tu puerta tiene 1 posibilidad entre 3 de tener el coche. Eso no cambia cuando el presentador abre otra puerta. Él sabe dónde está el coche y siempre abre una con cabra, así que no te da ninguna información sobre la tuya. Las 2 posibilidades entre 3 que tenían las otras dos puertas se quedan en la única que sigue cerrada.",
-      "Se conoce como el problema de Monty Hall, por el presentador de un concurso de la televisión estadounidense. Si no te convence, prueba el simulador o escribe el tuyo."
+      "Cambiar gana el coche 2 de cada 3 veces.",
+      "Tu puerta tenía 1 posibilidad entre 3. El presentador sabe dónde está el coche y siempre abre una puerta con cabra, así que las otras 2 posibilidades pasan a la puerta que queda cerrada. Es el problema de Monty Hall."
     ]
   },
   {
@@ -333,9 +323,8 @@
     "correcta": "47",
     "referencia": null,
     "explicacion": [
-      "Si la mancha se duplica cada día, el día anterior a cubrir el lago ocupaba justo la mitad. Es el día 47.",
-      "Responder 24 es aplicar una regla lineal a algo que crece de forma exponencial. El día 40 la mancha ocupa solo 1/256 del lago (2 elevado a 8 es 256). Casi todo el lago se cubre en los últimos ocho días.",
-      "Es otra de las preguntas del test de reflexión cognitiva de Shane Frederick. En informática el crecimiento exponencial aparece a menudo: cada carácter que añades a una contraseña multiplica el número de combinaciones posibles."
+      "Si la mancha se duplica cada día, el día anterior a cubrir el lago ocupaba la mitad. Es el día 47.",
+      "El 24 sale de repartir el crecimiento por igual entre los días, pero aquí cada día dobla al anterior."
     ]
   },
   {
@@ -366,10 +355,8 @@
     "correcta": "mas50",
     "referencia": null,
     "explicacion": [
-      "Es un 50,7 %. Con 30 personas sube al 70,6 % (sin contar el 29 de febrero).",
-      "Parece poco porque pensamos en alguien que coincida con nosotros, pero lo que cuenta son todas las parejas posibles. Con 23 personas salen 253 parejas distintas (23 x 22 / 2) y cada una puede coincidir.",
-      "Se calcula al revés. La probabilidad de que nadie coincida es 365/365 x 364/365 x 363/365 y así hasta 343/365, que da 0,493. Lo que falta hasta 1 es la probabilidad de que haya al menos una coincidencia.",
-      "En informática se conoce como la paradoja del cumpleaños. Explica por qué en una función hash aparecen colisiones mucho antes de lo que parece."
+      "Un 50,7 %. Con 23 personas hay 253 parejas posibles y basta con que coincida una.",
+      "Es la paradoja del cumpleaños. Explica por qué en una función hash aparecen colisiones antes de lo que parece."
     ]
   },
   {
@@ -404,8 +391,8 @@
     "correcta": "10",
     "referencia": null,
     "explicacion": [
-      "Bastan 10. Cada pregunta del tipo “¿es mayor que 500?” descarta la mitad de los números que quedan: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2 y 1.",
-      "Como 2 elevado a 10 es 1024, diez preguntas distinguen hasta 1024 números. Es la búsqueda binaria, la misma idea que usa un programa para encontrar un dato en una lista ordenada."
+      "Bastan 10. Cada pregunta del tipo “¿es mayor que 500?” descarta la mitad de los números que quedan.",
+      "Como 2 elevado a 10 es 1024, con 10 preguntas siempre llegas a un solo número. Es la búsqueda binaria."
     ]
   },
   {
@@ -439,9 +426,8 @@
     "correcta": "false",
     "referencia": null,
     "explicacion": [
-      "Devuelve false. Si escribes 0.1 + 0.2 en la consola del navegador, sale 0.30000000000000004.",
-      "Los ordenadores guardan los números decimales en binario siguiendo el estándar IEEE 754. Igual que 1/3 no se puede escribir exacto en decimal (0,3333...), 0,1 no se puede escribir exacto en binario. Se guarda una aproximación muy cercana y al sumar dos aproximaciones el error asoma en el último decimal.",
-      "Pasa lo mismo en Python, Java, C y casi cualquier lenguaje. Por eso dos decimales no se comparan con ===. Se comprueba si la diferencia es muy pequeña o, si se trata de dinero, se trabaja en céntimos con números enteros."
+      "Devuelve false. En la consola, 0.1 + 0.2 da 0.30000000000000004.",
+      "El 0,1 no se puede guardar exacto en binario (estándar IEEE 754), igual que 1/3 no se puede escribir exacto en decimal. Por eso los decimales no se comparan con ===."
     ]
   }
 ]

@@ -1,0 +1,23 @@
+<details class="ajustes" data-ajustes>
+  <summary class="ajustes__boton" title="Opciones">
+    <svg class="ajustes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.3 2h3.4l.5 2.6a7.8 7.8 0 0 1 1.9.8l2.2-1.5 2.4 2.4-1.5 2.2c.3.6.6 1.2.8 1.9l2.6.5v3.4l-2.6.5a7.8 7.8 0 0 1-.8 1.9l1.5 2.2-2.4 2.4-2.2-1.5a7.8 7.8 0 0 1-1.9.8l-.5 2.6h-3.4l-.5-2.6a7.8 7.8 0 0 1-1.9-.8l-2.2 1.5-2.4-2.4 1.5-2.2a7.8 7.8 0 0 1-.8-1.9L2 13.7v-3.4l2.6-.5c.2-.7.5-1.3.8-1.9L3.9 5.7l2.4-2.4 2.2 1.5c.6-.3 1.2-.6 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/></svg>
+    <span class="ajustes__texto">Opciones</span>
+  </summary>
+  <div class="ajustes__menu">
+    <button class="ajustes__opcion" type="button" data-cambiar-tema hidden>Modo oscuro</button>
+    <details class="ajustes__entrar" data-entrar>
+      <summary class="ajustes__opcion">Autenticarse</summary>
+      <form class="formulario formulario--menu" method="post" action="/api/entrar">
+        <p class="aviso" data-aviso role="alert" hidden></p>
+        <label class="formulario__etiqueta" for="usuario">Usuario</label>
+        <input class="formulario__campo" id="usuario" name="usuario" autocomplete="username" required>
+        <label class="formulario__etiqueta" for="clave">Contraseña</label>
+        <input class="formulario__campo" id="clave" name="clave" type="password" autocomplete="current-password" required>
+        <button class="boton" type="submit">Entrar</button>
+      </form>
+    </details>
+    <form method="post" action="/api/salir" data-salir hidden>
+      <button class="ajustes__opcion" type="submit">Cerrar sesión</button>
+    </form>
+  </div>
+</details>
