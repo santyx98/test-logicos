@@ -1,7 +1,7 @@
 // Worker de Test Lógicos.
 // Se ocupa de lo que no puede hacer una web estática:
 //   - bloquear los tests cerrados y abrirlos durante una hora con la contraseña
-//     del profesor (secreto PROFE_CLAVE en Cloudflare),
+//     del profesor (PROFE_CLAVE, en el panel de Cloudflare),
 //   - marcar en la portada qué tests están abiertos,
 //   - guardar las respuestas de forma anónima en D1.
 // Todo lo demás lo sirven los archivos estáticos de _site.
@@ -9,8 +9,14 @@ import tests from "../src/_data/tests.json";
 
 const UNA_HORA = 60 * 60 * 1000;
 const UN_ANO_S = 60 * 60 * 24 * 365;
-const MAX_INTENTOS = 3;
-const VENTANA_INTENTOS_MS = 5 * 60 * 1000;
+// Cada navegador se bloquea tras 3 fallos en 5 minutos (se cuenta en una cookie suya).
+// Además hay un tope para toda la web, por si alguien prueba contraseñas con un programa
+// que no guarda cookies. Ese tope nunca bloquea al navegador del profesor.
+const MAX_FALLOS_NAVEGADOR = 3;
+const MAX_FALLOS_WEB = 30;
+const VENTANA_FALLOS_MS = 5 * 60 * 1000;
+const COOKIE_FALLOS = "fallos";
+const COOKIE_PROFE = "__Host-profe";
 
 const CABECERAS_SEGURIDAD = {
   "Content-Security-Policy":
@@ -220,19 +226,71 @@ async function iguales(a, b) {
   return crypto.subtle.timingSafeEqual(ha, hb);
 }
 
-async function demasiadosIntentos(env) {
-  const fila = await env.DB.prepare("SELECT COUNT(*) AS n FROM intentos WHERE momento > ?")
-    .bind(Date.now() - VENTANA_INTENTOS_MS)
-    .first();
-  return fila.n >= MAX_INTENTOS;
+async function firmar(clave, mensaje) {
+  const llave = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(clave),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const firma = await crypto.subtle.sign("HMAC", llave, new TextEncoder().encode(mensaje));
+  return btoa(String.fromCharCode(...new Uint8Array(firma)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 }
 
-async function anotarIntento(env) {
+// El navegador que ha abierto un test con la contraseña correcta queda marcado un año
+// como navegador del profesor. La marca va firmada para que no se pueda falsificar.
+async function cookieProfe(env) {
+  const caduca = Date.now() + 365 * 24 * UNA_HORA;
+  const firma = await firmar(env.PROFE_CLAVE, `profe:${caduca}`);
+  return `${COOKIE_PROFE}=${caduca}.${firma}; Max-Age=${UN_ANO_S}; Path=/; HttpOnly; Secure; SameSite=Lax`;
+}
+
+async function esNavegadorProfe(request, env) {
+  const valor = leerCookie(request, COOKIE_PROFE);
+  if (!valor) return false;
+  const [caduca, firma] = valor.split(".");
+  if (!caduca || !firma || Number(caduca) < Date.now()) return false;
+  return iguales(firma, await firmar(env.PROFE_CLAVE, `profe:${caduca}`));
+}
+
+// Fallos recientes de este navegador: momentos en milisegundos separados por guiones
+function fallosNavegador(request) {
+  const limite = Date.now() - VENTANA_FALLOS_MS;
+  return (leerCookie(request, COOKIE_FALLOS) || "")
+    .split("-")
+    .map(Number)
+    .filter((n) => Number.isFinite(n) && n > limite);
+}
+
+function cookieFallos(fallos) {
+  if (fallos.length === 0) {
+    return `${COOKIE_FALLOS}=; Max-Age=0; Path=/api/abrir; HttpOnly; Secure; SameSite=Strict`;
+  }
+  return `${COOKIE_FALLOS}=${fallos.join("-")}; Max-Age=${VENTANA_FALLOS_MS / 1000}; Path=/api/abrir; HttpOnly; Secure; SameSite=Strict`;
+}
+
+async function demasiadosFallosWeb(env) {
+  const fila = await env.DB.prepare("SELECT COUNT(*) AS n FROM intentos WHERE momento > ?")
+    .bind(Date.now() - VENTANA_FALLOS_MS)
+    .first();
+  return fila.n >= MAX_FALLOS_WEB;
+}
+
+async function anotarFalloWeb(env) {
   const ahora = Date.now();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO intentos (momento) VALUES (?)").bind(ahora),
     env.DB.prepare("DELETE FROM intentos WHERE momento < ?").bind(ahora - 24 * UNA_HORA)
   ]);
+}
+
+function minutosHastaDesbloqueo(fallos) {
+  const primero = Math.min(...fallos);
+  return Math.max(1, Math.ceil((primero + VENTANA_FALLOS_MS - Date.now()) / 60000));
 }
 
 async function abrirTest(request, env) {
@@ -248,21 +306,34 @@ async function abrirTest(request, env) {
   if (!test) return redirigir("/");
 
   if (!env.PROFE_CLAVE) {
-    return paginaCerrada(request, env, test, "Falta configurar la contraseña en Cloudflare (secreto PROFE_CLAVE).");
+    return paginaCerrada(request, env, test, "Falta configurar la contraseña en Cloudflare (PROFE_CLAVE).");
   }
-  if (await demasiadosIntentos(env)) {
-    return paginaCerrada(request, env, test, "Demasiados intentos fallidos. Prueba otra vez dentro de 5 minutos.");
+
+  const profe = await esNavegadorProfe(request, env);
+  const fallos = fallosNavegador(request);
+
+  if (!profe && fallos.length >= MAX_FALLOS_NAVEGADOR) {
+    const minutos = minutosHastaDesbloqueo(fallos);
+    return paginaCerrada(request, env, test,
+      `Has fallado la contraseña ${MAX_FALLOS_NAVEGADOR} veces. Desde este navegador podrás volver a probar dentro de ${minutos} ${minutos === 1 ? "minuto" : "minutos"}.`);
   }
+  if (!profe && (await demasiadosFallosWeb(env))) {
+    return paginaCerrada(request, env, test, "Ha habido demasiados intentos fallidos. Prueba otra vez dentro de 5 minutos.");
+  }
+
   if (!(await iguales(String(datos.get("clave") || ""), env.PROFE_CLAVE))) {
-    await anotarIntento(env);
-    return paginaCerrada(request, env, test, "La contraseña no es correcta.");
+    await anotarFalloWeb(env);
+    fallos.push(Date.now());
+    const respuesta = await paginaCerrada(request, env, test, "La contraseña no es correcta.");
+    respuesta.headers.append("Set-Cookie", cookieFallos(fallos));
+    return respuesta;
   }
 
   // Si ya estaba abierto, vuelve a contar una hora desde ahora
   await env.DB.prepare("INSERT OR REPLACE INTO aperturas (test, hasta) VALUES (?, ?)")
     .bind(test.id, Date.now() + UNA_HORA)
     .run();
-  return redirigir(`/tests/${test.id}/`);
+  return redirigir(`/tests/${test.id}/`, [cookieFallos([]), await cookieProfe(env)]);
 }
 
 // ---------- Entrada ----------
