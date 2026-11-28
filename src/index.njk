@@ -1,0 +1,16 @@
+---
+layout: base.njk
+titulo_pagina: "Tests rápidos | Acertijos y experimentos para clase"
+descripcion: "Acertijos y experimentos de un minuto sobre lógica, probabilidad, física, psicología e informática. Responde primero y después lee la solución."
+---
+<h1 class="hoja__titulo">Tests rápidos</h1>
+<p class="hoja__entrada">Acertijos y experimentos de un minuto. Elige tu respuesta sin pensarlo demasiado y después lee la solución. Las respuestas se guardan sin ningún dato tuyo.</p>
+
+<ol class="lista-tests">
+  {%- for t in tests %}
+  <li class="lista-tests__elemento">
+    <a class="lista-tests__enlace" href="/tests/{{ t.id }}/">{{ t.titulo }}</a>
+    <span class="lista-tests__tema">{{ t.tema }}</span>
+  </li>
+  {%- endfor %}
+</ol>

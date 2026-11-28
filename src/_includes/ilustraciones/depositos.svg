@@ -1,0 +1,29 @@
+<svg class="dibujo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 460" role="img" aria-labelledby="dibujo-titulo dibujo-desc">
+<title id="dibujo-titulo">Dos depósitos de agua con forma de cubo</title>
+<desc id="dibujo-desc">El depósito X es ancho arriba y estrecho abajo. El depósito Y es estrecho arriba y ancho abajo. Los dos tienen la misma altura, 1000 litros de agua y un grifo igual en el fondo.</desc>
+<defs><filter id="boli" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+<g filter="url(#boli)"><path class="dibujo__agua" d="M34 92 L80 330 A70 15 0 0 0 220 330 L266 92 A116 25 0 0 0 34 92 Z"/>
+<path class="dibujo__trazo" d="M30 70 L80 330 A70 15 0 0 0 220 330 L270 70"/>
+<ellipse class="dibujo__trazo" cx="150" cy="70" rx="120" ry="26"/>
+<ellipse class="dibujo__fino" cx="150" cy="92" rx="116" ry="25"/>
+<path class="dibujo__trazo" d="M143 343.4 V379.4 H180 V395.4 M157 343.4 V367.4 H194 V395.4"/>
+<path class="dibujo__trazo" d="M170 359.4 V349.4 M160 349.4 H180"/>
+<path class="dibujo__fino" d="M187 399.4 q-3 12 0 22 M183 401.4 q-2 10 1 18"/>
+<ellipse class="dibujo__fino" cx="187" cy="427.4" rx="26" ry="5"/>
+
+
+<path class="dibujo__agua" d="M356 92 L310 330 A120 26 0 0 0 550 330 L504 92 A74 16 0 0 0 356 92 Z"/>
+<path class="dibujo__trazo" d="M360 70 L310 330 A120 26 0 0 0 550 330 L500 70"/>
+<ellipse class="dibujo__trazo" cx="430" cy="70" rx="70" ry="15"/>
+<ellipse class="dibujo__fino" cx="430" cy="92" rx="74" ry="16"/>
+<path class="dibujo__trazo" d="M423 354.4 V390.4 H460 V406.4 M437 354.4 V378.4 H474 V406.4"/>
+<path class="dibujo__trazo" d="M450 370.4 V360.4 M440 360.4 H460"/>
+<path class="dibujo__fino" d="M467 410.4 q-3 12 0 22 M463 412.4 q-2 10 1 18"/>
+<ellipse class="dibujo__fino" cx="467" cy="438.4" rx="26" ry="5"/>
+
+</g>
+<text class="dibujo__texto" x="150" y="36" text-anchor="middle">Depósito X</text>
+<text class="dibujo__texto dibujo__texto--pequeno" x="150" y="220" text-anchor="middle">1000 litros</text>
+<text class="dibujo__texto" x="430" y="36" text-anchor="middle">Depósito Y</text>
+<text class="dibujo__texto dibujo__texto--pequeno" x="430" y="220" text-anchor="middle">1000 litros</text>
+</svg>

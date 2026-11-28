@@ -1,0 +1,450 @@
+[
+  {
+    "id": "colores",
+    "titulo": "El color menos votado",
+    "tema": "psicología",
+    "tipo": "encuesta",
+    "descripcion": "Elige el color que crees que va a elegir menos gente. Gana el menos votado. Mira después qué pasó en una encuesta con unos 4000 votos.",
+    "enunciado": [
+      "Elige el color que crees que va a elegir menos gente. Gana el color con menos votos."
+    ],
+    "ilustracion": null,
+    "opciones": [
+      {
+        "id": "rojo",
+        "texto": "Rojo",
+        "color": "#e3121b",
+        "veredicto": "Con los datos de la encuesta, el rojo empató en el último puesto con el verde y el azul. Habrías ganado, aunque compartiendo el premio."
+      },
+      {
+        "id": "verde",
+        "texto": "Verde",
+        "color": "#1aa62a",
+        "veredicto": "Con los datos de la encuesta, el verde empató en el último puesto con el rojo y el azul. Habrías ganado, aunque compartiendo el premio."
+      },
+      {
+        "id": "azul",
+        "texto": "Azul",
+        "color": "#1222c8",
+        "veredicto": "Con los datos de la encuesta, el azul empató en el último puesto con el rojo y el verde. Habrías ganado, aunque compartiendo el premio."
+      },
+      {
+        "id": "amarillo",
+        "texto": "Amarillo",
+        "color": "#f2e600",
+        "veredicto": "El amarillo fue con diferencia el color más votado de la encuesta. Mucha gente pensó lo mismo que tú."
+      }
+    ],
+    "correcta": null,
+    "referencia": {
+      "texto": "Resultado de una encuesta en internet con unos 4000 votos.",
+      "resultados": [
+        {
+          "opcion": "rojo",
+          "porcentaje": 19
+        },
+        {
+          "opcion": "verde",
+          "porcentaje": 19
+        },
+        {
+          "opcion": "azul",
+          "porcentaje": 19
+        },
+        {
+          "opcion": "amarillo",
+          "porcentaje": 44
+        }
+      ]
+    },
+    "explicacion": [
+      "En esa encuesta el amarillo se llevó el 44 % de los votos y los otros tres colores empataron con un 19 %. Casi la mitad de la gente eligió el color que más se repitió.",
+      "El amarillo parece el raro de los cuatro. El rojo, el verde y el azul son los colores con los que una pantalla forma cada píxel (RGB), así que mucha gente piensa que los demás irán a por ellos y escoge el que queda fuera. Como casi todos hacen el mismo razonamiento, el color que parecía original acaba siendo el más votado.",
+      "En teoría de juegos esto se estudia como razonamiento de nivel k. Cada jugador intenta adivinar lo que harán los demás, pero la mayoría se queda en el mismo escalón del razonamiento. Para ganar había que preguntarse qué color elegiría alguien convencido de estar siendo más listo que el resto."
+    ]
+  },
+  {
+    "id": "cadenas",
+    "titulo": "Las tres cadenas",
+    "tema": "física",
+    "tipo": "acertijo",
+    "descripcion": "Una tabla gira sobre un perno y la sujetan tres cadenas. ¿Cuál hay que romper para que se caiga el ladrillo? Responde y lee la explicación.",
+    "enunciado": [
+      "Una tabla horizontal gira sobre un perno clavado en el poste. La sujetan tres cadenas y sobre el brazo derecho hay un ladrillo.",
+      "¿Qué cadena hay que romper para que el ladrillo se caiga?"
+    ],
+    "ilustracion": "cadenas",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "La cadena A"
+      },
+      {
+        "id": "b",
+        "texto": "La cadena B"
+      },
+      {
+        "id": "c",
+        "texto": "La cadena C"
+      }
+    ],
+    "correcta": "b",
+    "referencia": null,
+    "explicacion": [
+      "Una cadena solo sirve para tirar. Si la empujas, se dobla y no aguanta nada. Para saber cuál está trabajando hay que mirar hacia dónde quiere girar la tabla.",
+      "El ladrillo pesa sobre el brazo derecho, así que la tabla tiende a girar en el sentido de las agujas del reloj: el extremo derecho baja y el izquierdo sube.",
+      "La cadena C está debajo del brazo derecho. Cuando ese brazo baja, se acerca al punto del poste donde está enganchada y la cadena se queda floja. La A está encima del brazo izquierdo. Ese brazo sube hacia ella y la cadena también se afloja. La B va desde el extremo izquierdo hasta un punto más bajo del poste. Cuando ese extremo intenta subir, la cadena se estira y lo frena.",
+      "La B es la única cadena que sostiene la tabla. Si se rompe, la tabla gira y el ladrillo se cae."
+    ]
+  },
+  {
+    "id": "frascos",
+    "titulo": "Los frascos de caramelos",
+    "titulo_seo": "Los frascos de caramelos envenenados",
+    "tema": "probabilidad",
+    "tipo": "acertijo",
+    "descripcion": "Tienes que coger 5 caramelos de uno de dos frascos con caramelos envenenados. ¿Cuál eliges? Responde y mira el cálculo de la probabilidad.",
+    "enunciado": [
+      "Tienes que coger 5 caramelos sin mirar de uno de estos dos frascos.",
+      "El frasco A tiene 100 caramelos y 20 están envenenados. El frasco B tiene 500 caramelos y 50 están envenenados.",
+      "¿De qué frasco los coges?"
+    ],
+    "ilustracion": "frascos",
+    "opciones": [
+      {
+        "id": "a",
+        "texto": "Del frasco A (100 caramelos, 20 envenenados)"
+      },
+      {
+        "id": "b",
+        "texto": "Del frasco B (500 caramelos, 50 envenenados)"
+      },
+      {
+        "id": "igual",
+        "texto": "Da igual"
+      }
+    ],
+    "correcta": "b",
+    "referencia": null,
+    "explicacion": [
+      "Lo que importa es la proporción de caramelos envenenados. En el A son 20 de 100, el 20 %. En el B son 50 de 500, el 10 %. El B tiene más caramelos envenenados, pero también muchos más caramelos buenos.",
+      "Para librarte, los 5 caramelos tienen que ser buenos. En el frasco A la probabilidad es (80/100) x (79/99) x (78/98) x (77/97) x (76/96), un 31,9 %. En el B es (450/500) x (449/499) x (448/498) x (447/497) x (446/496), un 58,9 %.",
+      "Con el frasco B casi duplicas tus posibilidades."
+    ]
+  },
+  {
+    "id": "bate-y-pelota",
+    "titulo": "El bate y la pelota",
+    "tema": "lógica",
+    "tipo": "acertijo",
+    "descripcion": "Un bate y una pelota cuestan 1,10 € y el bate cuesta 1 € más que la pelota. ¿Cuánto cuesta la pelota? Una pregunta que falla mucha gente.",
+    "enunciado": [
+      "Un bate y una pelota cuestan 1,10 € en total. El bate cuesta 1 € más que la pelota.",
+      "¿Cuánto cuesta la pelota?"
+    ],
+    "ilustracion": null,
+    "opciones": [
+      {
+        "id": "10",
+        "texto": "0,10 €"
+      },
+      {
+        "id": "5",
+        "texto": "0,05 €"
+      },
+      {
+        "id": "1",
+        "texto": "0,01 €"
+      }
+    ],
+    "correcta": "5",
+    "referencia": null,
+    "explicacion": [
+      "La respuesta que sale sola es 0,10 €, pero no cuadra. Si la pelota costara 0,10 €, el bate costaría 1,10 € y entre los dos sumarían 1,20 €.",
+      "Si la pelota cuesta p, el bate cuesta p + 1. Juntos suman p + (p + 1) = 1,10, así que 2p = 0,10 y p = 0,05 €. El bate cuesta 1,05 €.",
+      "Es una de las tres preguntas del test de reflexión cognitiva que publicó Shane Frederick en 2005. Daniel Kahneman cuenta en Pensar rápido, pensar despacio que alrededor de la mitad de los estudiantes de Harvard, el MIT y Princeton que la hicieron se equivocaron."
+    ]
+  },
+  {
+    "id": "depositos",
+    "titulo": "Dos depósitos de 1000 litros",
+    "titulo_seo": "Dos depósitos: ¿cuál se vacía antes?",
+    "tema": "física",
+    "tipo": "acertijo",
+    "descripcion": "Dos depósitos con 1000 litros, la misma altura y el mismo grifo. Uno es ancho arriba y el otro abajo. ¿Cuál se vacía antes? Con la explicación física.",
+    "enunciado": [
+      "Los dos depósitos tienen 1000 litros de agua, la misma altura y el mismo grifo abajo. El X es ancho arriba y estrecho abajo. El Y es al revés.",
+      "Se abren los dos grifos a la vez. ¿Cuál se vacía antes?"
+    ],
+    "ilustracion": "depositos",
+    "opciones": [
+      {
+        "id": "x",
+        "texto": "El depósito X"
+      },
+      {
+        "id": "y",
+        "texto": "El depósito Y"
+      },
+      {
+        "id": "igual",
+        "texto": "Los dos a la vez"
+      }
+    ],
+    "correcta": "x",
+    "referencia": null,
+    "explicacion": [
+      "La velocidad con la que sale el agua por el grifo depende de la altura del agua que tiene encima. La cantidad total de agua da igual. Es la ley de Torricelli: la velocidad de salida es la raíz cuadrada de 2gh, donde h es la altura del agua sobre el grifo.",
+      "En el depósito X la mayor parte del agua está arriba, así que durante casi todo el vaciado el agua tiene mucha altura y sale deprisa. Cuando el nivel baja y el chorro pierde fuerza, ya queda poca agua porque el fondo es estrecho.",
+      "En el Y pasa lo contrario. Arriba hay poca agua y se va rápido, pero la mayor parte está en la zona ancha de abajo. Esa agua tiene poca altura encima y sale despacio. Con unas medidas parecidas a las del dibujo, el Y tarda alrededor de un tercio más que el X."
+    ]
+  },
+  {
+    "id": "bouba-kiki",
+    "titulo": "Bouba y kiki",
+    "tema": "psicología",
+    "tipo": "encuesta",
+    "descripcion": "Una de estas dos figuras se llama bouba y la otra kiki. ¿Cuál es bouba? Un experimento clásico sobre cómo relacionamos sonidos y formas.",
+    "enunciado": [
+      "Una de estas figuras se llama bouba y la otra se llama kiki.",
+      "¿Cuál es bouba?"
+    ],
+    "ilustracion": "bouba-kiki",
+    "opciones": [
+      {
+        "id": "picos",
+        "texto": "La figura 1, la de picos",
+        "veredicto": "Has ido contra la gran mayoría. Casi todo el mundo llama kiki a la figura de picos."
+      },
+      {
+        "id": "redonda",
+        "texto": "La figura 2, la redondeada",
+        "veredicto": "Has respondido como casi todo el mundo."
+      }
+    ],
+    "correcta": null,
+    "referencia": {
+      "texto": "En el experimento de Ramachandran y Hubbard (2001), en torno al 95 % de las personas llamó bouba a la figura redondeada.",
+      "resultados": null
+    },
+    "explicacion": [
+      "El psicólogo Wolfgang Köhler planteó este experimento en 1929 con dos palabras inventadas, takete y maluma. En 2001 Vilayanur Ramachandran y Edward Hubbard lo repitieron con bouba y kiki. En torno al 95 % de las personas llamó bouba a la figura redondeada y kiki a la de picos.",
+      "En 2021 un estudio con 917 personas que hablaban 25 lenguas distintas encontró el mismo efecto en la mayoría de ellas, también en idiomas que no usan nuestro alfabeto.",
+      "Una explicación es que al decir bouba los labios se redondean y el sonido es suave, mientras que kiki se pronuncia con la boca estirada y consonantes secas. También influye la forma de las letras: la k y la i tienen trazos rectos y la b y la o son curvas."
+    ]
+  },
+  {
+    "id": "cuatro-cartas",
+    "titulo": "Las cuatro cartas",
+    "tema": "lógica",
+    "tipo": "acertijo",
+    "descripcion": "Cuatro cartas, una regla y una pregunta: ¿cuáles tienes que girar para comprobarla? Menos del 10 % lo resolvió bien en el experimento original.",
+    "enunciado": [
+      "Cada carta tiene una letra por un lado y un número por el otro. Sobre la mesa ves E, K, 4 y 7.",
+      "La regla dice: si una carta tiene una vocal por un lado, tiene un número par por el otro.",
+      "¿Qué cartas tienes que girar, como mínimo, para comprobar si la regla se cumple?"
+    ],
+    "ilustracion": "cartas",
+    "opciones": [
+      {
+        "id": "e4",
+        "texto": "La E y el 4"
+      },
+      {
+        "id": "e7",
+        "texto": "La E y el 7"
+      },
+      {
+        "id": "e",
+        "texto": "Solo la E"
+      },
+      {
+        "id": "e47",
+        "texto": "La E, el 4 y el 7"
+      }
+    ],
+    "correcta": "e7",
+    "referencia": null,
+    "explicacion": [
+      "Hay que girar la E y el 7.",
+      "La E es evidente: si detrás hay un número impar, la regla falla. El 7 también hay que girarlo, ya que si detrás hubiera una vocal la regla fallaría.",
+      "El 4 no hace falta. La regla dice qué tiene que haber detrás de una vocal, pero no dice nada de lo que hay detrás de un número par. Detrás del 4 puede haber una consonante sin que la regla se rompa. La K tampoco importa.",
+      "Peter Wason propuso esta prueba en 1966 y menos del 10 % de las personas la resolvió bien. La mayoría eligió la E y el 4 porque buscaba casos que confirmaran la regla en lugar de casos que la pudieran romper. Al probar un programa conviene hacer lo contrario y buscar las entradas que lo pueden hacer fallar."
+    ]
+  },
+  {
+    "id": "tres-puertas",
+    "titulo": "Las tres puertas",
+    "tema": "probabilidad",
+    "tipo": "acertijo",
+    "descripcion": "Un concurso, tres puertas, un coche y dos cabras. El presentador abre una puerta con cabra. ¿Te conviene cambiar? Con simulador para comprobarlo.",
+    "enunciado": [
+      "En un concurso hay tres puertas. Detrás de una hay un coche y detrás de cada una de las otras dos hay una cabra.",
+      "Eliges una puerta. El presentador, que sabe dónde está el coche, abre otra de las puertas y enseña una cabra. Después te deja cambiar a la puerta que queda cerrada.",
+      "¿Qué te conviene hacer?"
+    ],
+    "ilustracion": "puertas",
+    "opciones": [
+      {
+        "id": "cambiar",
+        "texto": "Cambiar de puerta"
+      },
+      {
+        "id": "quedarse",
+        "texto": "Quedarme con la mía"
+      },
+      {
+        "id": "igual",
+        "texto": "Da igual, es al 50 %"
+      }
+    ],
+    "correcta": "cambiar",
+    "referencia": null,
+    "simulador": true,
+    "explicacion": [
+      "Cambiar de puerta gana el coche 2 de cada 3 veces. Quedarse con la tuya, solo 1 de cada 3.",
+      "Al principio tu puerta tiene 1 posibilidad entre 3 de tener el coche. Eso no cambia cuando el presentador abre otra puerta. Él sabe dónde está el coche y siempre abre una con cabra, así que no te da ninguna información sobre la tuya. Las 2 posibilidades entre 3 que tenían las otras dos puertas se quedan en la única que sigue cerrada.",
+      "Se conoce como el problema de Monty Hall, por el presentador de un concurso de la televisión estadounidense. Si no te convence, prueba el simulador o escribe el tuyo."
+    ]
+  },
+  {
+    "id": "nenufares",
+    "titulo": "Los nenúfares del lago",
+    "tema": "lógica",
+    "tipo": "acertijo",
+    "descripcion": "Una mancha de nenúfares dobla su tamaño cada día y tarda 48 días en cubrir el lago. ¿Cuándo cubre la mitad? Un acertijo sobre el crecimiento exponencial.",
+    "enunciado": [
+      "En un lago hay una mancha de nenúfares que cada día dobla su tamaño. Tarda 48 días en cubrir el lago entero.",
+      "¿Cuántos días tarda en cubrir la mitad del lago?"
+    ],
+    "ilustracion": null,
+    "opciones": [
+      {
+        "id": "12",
+        "texto": "12 días"
+      },
+      {
+        "id": "24",
+        "texto": "24 días"
+      },
+      {
+        "id": "47",
+        "texto": "47 días"
+      }
+    ],
+    "correcta": "47",
+    "referencia": null,
+    "explicacion": [
+      "Si la mancha se duplica cada día, el día anterior a cubrir el lago ocupaba justo la mitad. Es el día 47.",
+      "Responder 24 es aplicar una regla lineal a algo que crece de forma exponencial. El día 40 la mancha ocupa solo 1/256 del lago (2 elevado a 8 es 256). Casi todo el lago se cubre en los últimos ocho días.",
+      "Es otra de las preguntas del test de reflexión cognitiva de Shane Frederick. En informática el crecimiento exponencial aparece a menudo: cada carácter que añades a una contraseña multiplica el número de combinaciones posibles."
+    ]
+  },
+  {
+    "id": "cumpleanos",
+    "titulo": "Cumpleaños en clase",
+    "tema": "probabilidad",
+    "tipo": "acertijo",
+    "descripcion": "En una clase de 23 personas, ¿qué probabilidad hay de que dos cumplan años el mismo día? La paradoja del cumpleaños y su relación con los hash.",
+    "enunciado": [
+      "En una clase hay 23 personas.",
+      "¿Qué probabilidad hay de que al menos dos cumplan años el mismo día?"
+    ],
+    "ilustracion": null,
+    "opciones": [
+      {
+        "id": "menos10",
+        "texto": "Menos del 10 %"
+      },
+      {
+        "id": "10a30",
+        "texto": "Entre el 10 % y el 30 %"
+      },
+      {
+        "id": "mas50",
+        "texto": "Más del 50 %"
+      }
+    ],
+    "correcta": "mas50",
+    "referencia": null,
+    "explicacion": [
+      "Es un 50,7 %. Con 30 personas sube al 70,6 % (sin contar el 29 de febrero).",
+      "Parece poco porque pensamos en alguien que coincida con nosotros, pero lo que cuenta son todas las parejas posibles. Con 23 personas salen 253 parejas distintas (23 x 22 / 2) y cada una puede coincidir.",
+      "Se calcula al revés. La probabilidad de que nadie coincida es 365/365 x 364/365 x 363/365 y así hasta 343/365, que da 0,493. Lo que falta hasta 1 es la probabilidad de que haya al menos una coincidencia.",
+      "En informática se conoce como la paradoja del cumpleaños. Explica por qué en una función hash aparecen colisiones mucho antes de lo que parece."
+    ]
+  },
+  {
+    "id": "adivina-el-numero",
+    "titulo": "Adivina el número",
+    "tema": "informática",
+    "tipo": "acertijo",
+    "descripcion": "Pienso un número del 1 al 1000 y solo puedes hacer preguntas de sí o no. ¿Cuántas necesitas como máximo? La idea de la búsqueda binaria.",
+    "enunciado": [
+      "Pienso un número del 1 al 1000. Puedes hacerme preguntas de sí o no y siempre digo la verdad.",
+      "Si preguntas bien, ¿cuántas preguntas necesitas como máximo para acertarlo?"
+    ],
+    "ilustracion": null,
+    "opciones": [
+      {
+        "id": "10",
+        "texto": "10 preguntas"
+      },
+      {
+        "id": "32",
+        "texto": "32 preguntas"
+      },
+      {
+        "id": "100",
+        "texto": "100 preguntas"
+      },
+      {
+        "id": "500",
+        "texto": "500 preguntas"
+      }
+    ],
+    "correcta": "10",
+    "referencia": null,
+    "explicacion": [
+      "Bastan 10. Cada pregunta del tipo “¿es mayor que 500?” descarta la mitad de los números que quedan: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2 y 1.",
+      "Como 2 elevado a 10 es 1024, diez preguntas distinguen hasta 1024 números. Es la búsqueda binaria, la misma idea que usa un programa para encontrar un dato en una lista ordenada."
+    ]
+  },
+  {
+    "id": "coma-flotante",
+    "titulo": "¿0,1 + 0,2 es igual a 0,3?",
+    "titulo_seo": "¿0,1 + 0,2 es igual a 0,3 en JavaScript?",
+    "tema": "informática",
+    "tipo": "acertijo",
+    "descripcion": "En JavaScript, ¿qué devuelve 0.1 + 0.2 === 0.3? Una pregunta sobre cómo guardan los ordenadores los números decimales.",
+    "enunciado": [
+      "En JavaScript escribes esta comparación:",
+      {
+        "codigo": "0.1 + 0.2 === 0.3"
+      },
+      "¿Qué devuelve?"
+    ],
+    "ilustracion": null,
+    "opciones": [
+      {
+        "id": "true",
+        "texto": "true"
+      },
+      {
+        "id": "false",
+        "texto": "false"
+      },
+      {
+        "id": "error",
+        "texto": "Da un error"
+      }
+    ],
+    "correcta": "false",
+    "referencia": null,
+    "explicacion": [
+      "Devuelve false. Si escribes 0.1 + 0.2 en la consola del navegador, sale 0.30000000000000004.",
+      "Los ordenadores guardan los números decimales en binario siguiendo el estándar IEEE 754. Igual que 1/3 no se puede escribir exacto en decimal (0,3333...), 0,1 no se puede escribir exacto en binario. Se guarda una aproximación muy cercana y al sumar dos aproximaciones el error asoma en el último decimal.",
+      "Pasa lo mismo en Python, Java, C y casi cualquier lenguaje. Por eso dos decimales no se comparan con ===. Se comprueba si la diferencia es muy pequeña o, si se trata de dinero, se trabaja en céntimos con números enteros."
+    ]
+  }
+]

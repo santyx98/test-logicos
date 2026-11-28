@@ -1,0 +1,56 @@
+---
+layout: base.njk
+pagination:
+  data: tests
+  size: 1
+  alias: t
+permalink: "/tests/{{ t.id }}/"
+eleventyComputed:
+  titulo_pagina: "{% if t.titulo_seo %}{{ t.titulo_seo }}{% else %}{{ t.titulo }} (test de {{ t.tema }}){% endif %} | {{ sitio.nombre }}"
+  descripcion: "{{ t.descripcion }}"
+  jsonld:
+    "@context": "https://schema.org"
+    "@type": "Quiz"
+    "name": "{{ t.titulo }}"
+    "about": "{{ t.tema }}"
+    "inLanguage": "es"
+---
+{%- set n = tests | numero(t.id) %}
+<article class="test">
+  <h1 class="hoja__titulo">{{ t.titulo }}</h1>
+  <p class="test__posicion">Test {{ n }} de {{ tests.length }}, {{ t.tema }}</p>
+
+  <div class="test__enunciado">
+    {%- for p in t.enunciado %}
+    {%- if p.codigo %}
+    <pre class="test__codigo"><code>{{ p.codigo }}</code></pre>
+    {%- else %}
+    <p>{{ p }}</p>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+
+  {%- if t.ilustracion %}
+  <figure class="test__ilustracion">
+    {% include "ilustraciones/" + t.ilustracion + ".svg" %}
+  </figure>
+  {%- endif %}
+
+  <form class="respuesta" method="post" action="/api/respuesta">
+    <input type="hidden" name="test" value="{{ t.id }}">
+    <fieldset class="respuesta__opciones">
+      <legend class="respuesta__leyenda">Tu respuesta</legend>
+      {%- for o in t.opciones %}
+      <label class="opcion">
+        <input class="opcion__marca" type="radio" name="opcion" value="{{ o.id }}" required>
+        {%- if o.color %}
+        <span class="opcion__muestra opcion__muestra--{{ o.id }}" aria-hidden="true"></span>
+        {%- endif %}
+        <span class="opcion__texto">{{ o.texto }}</span>
+      </label>
+      {%- endfor %}
+    </fieldset>
+    <button class="boton" type="submit">Responder y ver la solución</button>
+    <p class="respuesta__nota">Se guarda solo el test, la opción elegida y la fecha, sin ningún dato tuyo. <a href="/privacidad/">Más información</a>.</p>
+  </form>
+</article>

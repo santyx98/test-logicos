@@ -1,0 +1,76 @@
+---
+layout: base.njk
+pagination:
+  data: soluciones
+  size: 1
+  alias: s
+permalink: "/tests/{{ s.test.id }}/solucion/{{ s.opcion.id }}/"
+noindex: true
+eleventyComputed:
+  titulo_pagina: "Solución de {{ s.test.titulo }} | {{ sitio.nombre }}"
+  descripcion: "{{ s.test.descripcion }}"
+---
+{%- set t = s.test %}
+{%- set o = s.opcion %}
+<article class="solucion">
+  <h1 class="hoja__titulo">{{ t.titulo }}</h1>
+  <p class="test__posicion">Solución</p>
+
+  <div class="solucion__tu-respuesta {% if t.correcta and o.id == t.correcta %}solucion__tu-respuesta--acierto{% elif t.correcta %}solucion__tu-respuesta--fallo{% endif %}">
+    <p>Has respondido: <strong>{{ o.texto }}</strong></p>
+    {%- if t.correcta %}
+    {%- if o.id == t.correcta %}
+    <p>Has acertado.</p>
+    {%- else %}
+    <p>No es la correcta. La respuesta buena es: {{ (t | opcion(t.correcta)).texto }}.</p>
+    {%- endif %}
+    {%- else %}
+    <p>{{ o.veredicto }}</p>
+    {%- endif %}
+  </div>
+
+  {%- if t.referencia %}
+  <section class="referencia">
+    <h2>Lo que respondió la gente</h2>
+    {%- if t.referencia.resultados %}
+    {%- set filas = t.referencia.resultados | length %}
+    <svg class="referencia__grafica" viewBox="0 0 600 {{ filas * 48 }}" role="img" aria-labelledby="grafica-titulo">
+      <title id="grafica-titulo">{% for r in t.referencia.resultados %}{{ (t | opcion(r.opcion)).texto }}: {{ r.porcentaje }} %{% if not loop.last %}, {% endif %}{% endfor %}</title>
+      {%- for r in t.referencia.resultados %}
+      {%- set y = loop.index0 * 48 %}
+      <text class="referencia__etiqueta{% if r.opcion == o.id %} referencia__etiqueta--tuya{% endif %}" x="0" y="{{ y + 28 }}">{{ (t | opcion(r.opcion)).texto }}</text>
+      <rect class="referencia__barra referencia__barra--{{ r.opcion }}" x="130" y="{{ y + 8 }}" width="{{ r.porcentaje * 8 }}" height="28"/>
+      <text class="referencia__cifra" x="{{ 140 + r.porcentaje * 8 }}" y="{{ y + 28 }}">{{ r.porcentaje }} %</text>
+      {%- endfor %}
+    </svg>
+    {%- endif %}
+    <p class="referencia__fuente">{{ t.referencia.texto }}</p>
+  </section>
+  {%- endif %}
+
+  <section class="explicacion">
+    <h2>Explicación</h2>
+    {%- for p in t.explicacion %}
+    <p>{{ p }}</p>
+    {%- endfor %}
+  </section>
+
+  {%- if t.simulador %}
+  <section class="simulador" id="simulador" hidden>
+    <h2>Simulador</h2>
+    <p>Juega 1000 partidas con cada estrategia y compara cuántos coches ganas.</p>
+    <button class="boton" type="button" id="simulador-boton">Jugar 1000 partidas</button>
+    <p class="simulador__resultado" id="simulador-resultado" aria-live="polite"></p>
+  </section>
+  <script src="/js/simulador.js" defer></script>
+  {%- endif %}
+
+  <p class="solucion__nota">Las respuestas de clase se guardan de forma anónima. Cuando haya suficientes, sus porcentajes aparecerán aquí.</p>
+
+  <nav class="siguiente" aria-label="Siguiente test">
+    {%- if s.siguiente %}
+    <a class="boton" href="/tests/{{ s.siguiente.id }}/">Siguiente test: {{ s.siguiente.titulo }}</a>
+    {%- endif %}
+    <a class="siguiente__lista" href="/">Ver todos los tests</a>
+  </nav>
+</article>

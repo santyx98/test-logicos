@@ -1,0 +1,19 @@
+{
+  "name": "tests-rapidos",
+  "version": "1.0.0",
+  "description": "Acertijos y experimentos rápidos para clase",
+  "scripts": {
+    "editar": "eleventy --serve",
+    "construir": "eleventy",
+    "probar": "eleventy && wrangler dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "wrangler": "^4.169.0"
+  },
+  "type": "module",
+  "private": true
+}
