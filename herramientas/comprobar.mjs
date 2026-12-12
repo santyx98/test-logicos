@@ -5,10 +5,14 @@
 //
 //   node herramientas/comprobar.mjs            todas las comprobaciones
 //   node herramientas/comprobar.mjs --sin-textos   sin la de G1.2 (texto de la titular)
+//   node herramientas/comprobar.mjs --todo         enlaces de toda la web, no solo lo cambiado
 //
 // 1. Compila (si la web tiene "npm run construir") y para si la compilación falla.
 // 2. Enlaces e imágenes locales rotos, distinguiendo mayúsculas como GitHub Pages
 //    y Cloudflare (aunque Windows no las distinga). Aquí salen las carátulas que no cargan.
+//    Solo en las páginas y hojas de estilo cuyo resultado ha cambiado desde la última
+//    comprobación correcta (la lista está en .git/comprobar-cache.json). La primera vez
+//    en cada clon, si se ha borrado o renombrado algún archivo, o con --todo, revisa todas.
 // 3. Signos prohibidos por G1.2 en las líneas añadidas o cambiadas desde el último commit.
 // 4. Datos propios de la web, si existe herramientas/datos.mjs.
 //
@@ -18,6 +22,7 @@ import { execSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import crypto from "node:crypto";
 
 const sh = (cmd, cwd) => execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
 const raiz = sh("git rev-parse --show-toplevel").trim();
@@ -65,6 +70,15 @@ if (!errores.length) {
   const conBarra = new Set(lista.map((f) => f.replace(/\/index\.html$/, "")));
   const ignorar = /^(https?:|\/\/|mailto:|tel:|data:|javascript:|#|%23|\{|\$)/i;
   const rotos = new Map();
+  const conError = new Set();
+  const cacheRuta = path.join(sh("git rev-parse --absolute-git-dir", raiz).trim(), "comprobar-cache.json");
+  let cache = {};
+  try { cache = JSON.parse(fs.readFileSync(cacheRuta, "utf8")); } catch {}
+  let borrados = false;
+  try { borrados = /^[DR]/m.test(sh("git diff HEAD --name-status --no-color", raiz)); } catch {}
+  if (borrados || args.includes("--todo")) cache = {};
+  const nuevoCache = {};
+  let revisadas = 0;
   const revisar = (desde, valor) => {
     let v = valor.trim().replace(/&amp;/g, "&");
     if (!v || ignorar.test(v)) return;
@@ -79,17 +93,25 @@ if (!errores.length) {
     if (existe.has(rel) || existe.has(rel + "/index.html") || conBarra.has(rel)) return;
     if (!rotos.has(rel)) rotos.set(rel, new Set());
     rotos.get(rel).add(desde);
+    conError.add(desde);
   };
   for (const f of lista) {
     if (!/\.(html|css)$/i.test(f)) continue;
     if (/^(CLAUDE\.md|docs\/|\.claude\/|herramientas\/|node_modules\/)/.test(f)) continue;
     const texto = fs.readFileSync(path.join(base, f), "utf8");
+    const huella = crypto.createHash("sha1").update(texto).digest("hex");
+    nuevoCache[f] = huella;
+    if (cache[f] === huella) continue;
+    revisadas++;
     if (f.endsWith(".html")) {
       for (const m of texto.matchAll(/\s(?:src|href|poster|data-src)\s*=\s*["']([^"']+)["']/gi)) revisar(f, m[1]);
       for (const m of texto.matchAll(/\ssrcset\s*=\s*["']([^"']+)["']/gi)) for (const p of m[1].split(",")) revisar(f, p.trim().split(/\s+/)[0]);
     }
     for (const m of texto.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) revisar(f, m[1]);
   }
+  for (const f of conError) delete nuevoCache[f];
+  try { fs.writeFileSync(cacheRuta, JSON.stringify(nuevoCache)); } catch {}
+  avisos.push(`Enlaces revisados en ${revisadas} archivo(s) cambiado(s).`);
   for (const [rel, desde] of rotos) {
     const ej = [...desde].slice(0, 3).join(", ") + (desde.size > 3 ? ` y ${desde.size - 3} más` : "");
     errores.push(`No existe /${rel} (enlazado desde ${ej})`);
