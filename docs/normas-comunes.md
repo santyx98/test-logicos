@@ -9,7 +9,7 @@ Santy, docente de FP de Informática en Asturias. Quiere el trabajo terminado y 
 ## Cómo trabajar (y gastar poco)
 
 - Al empezar, `git pull`: el usuario trabaja desde dos ordenadores, el móvil y el chat, y el editor de Caerellia también sube cambios. Comprueba que `git status` está limpio. Si hay cambios que no son tuyos, avisa antes de tocar nada.
-- Cada 4 mensajes, un hook te pide que recuerdes al usuario `/clear` si cambia de tarea. Hazlo en una línea al final. `autoCompactWindow` (100.000 tokens en `.claude/settings.json`) resume la conversación antes de que crezca más.
+- Cada 4 mensajes, un hook te pide que recuerdes al usuario `/clear` si cambia de tarea. Hazlo en una línea al final.
 - Lee solo lo que la tarea necesita. Edita con cambios puntuales, nunca reescribiendo un archivo entero de memoria.
 - Comprueba con `node herramientas/comprobar.mjs`: compila con `npm run construir` si la web lo tiene, busca enlaces e imágenes rotos en las páginas cuyo resultado ha cambiado (también las carátulas y los nombres con mayúsculas distintas, `--todo` para toda la web) y los signos prohibidos de G1.2 en lo que has cambiado, y revisa los datos propios de la web. El hook de `.claude/settings.json` lo ejecuta antes de cada `git commit` y bloquea el commit si falla. Si marca un texto que es de la titular o del usuario, pregúntale y, si lo confirma, repite el commit con `SALTAR_TEXTOS=1` delante.
 - El navegador (Claude in Chrome, Playwright o `wrangler dev`) solo cuando el cambio se ve en pantalla (diseño, maquetación, una imagen nueva) o lo pide el usuario. Entonces, ancho de escritorio y de móvil y consola sin errores. Las capturas gastan mucho.
