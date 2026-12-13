@@ -6,8 +6,8 @@ Web de acertijos y experimentos de un minuto para el alumnado de FP de Informát
 
 - Eleventy 3 y Cloudflare Workers con archivos estáticos (`_site`) y D1. El Worker (`worker/index.js`) atiende “/”, “/tests/*” y “/api/*”. Los tests están en `src/_data/tests.json`. `LEEME.md` explica cómo trabajar en local y consultar las respuestas.
 - Repositorio santyx98/test-logicos, público. Sube a `main` solo cuando el usuario lo pida.
-- Las subidas a `main` no lanzan la compilación en Cloudflare hasta que se arregle la conexión del Worker con GitHub: el usuario la lanza a mano desde Deployments. Después, comprueba la web publicada.
-- La contraseña del profesor está en la variable `PROFE_CLAVE` del panel del Worker. Nunca en el código, en `wrangler.jsonc`, en las notas ni en el chat. `wrangler.jsonc` lleva `keep_vars: true` para que los despliegues no la borren.
+- Cada subida a `main` la compila (`npm run construir`) y la publica (`npx wrangler deploy`) Workers Builds. Las demás ramas no se compilan (las vistas previas están desactivadas porque `npx wrangler preview` exige una D1 aparte). Comprueba el despliegue con `gh api repos/santyx98/test-logicos/commits/SHA/check-runs`.
+- La contraseña del profesor está en el secreto `PROFE_CLAVE` del panel del Worker (cifrado: no se puede leer, solo sustituir). Nunca en el código, en `wrangler.jsonc`, en las notas ni en el chat. `wrangler.jsonc` lleva `keep_vars: true` para que los despliegues no la borren.
 
 ## Decisiones de diseño y de funcionamiento
 
